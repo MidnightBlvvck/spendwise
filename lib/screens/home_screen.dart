@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:spendwise/models/expense.dart';
 import 'package:spendwise/widgets/category_chips.dart';
 import 'package:spendwise/widgets/expense_list.dart';
-import 'package:spendwise/widgets/expense_tile.dart';
 import 'package:spendwise/widgets/summary_card.dart';
 
 class HomeScreen extends StatefulWidget{
