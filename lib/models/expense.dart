@@ -64,3 +64,5 @@ String formatIqd(int amount){
   return 'IQD $result';
 }
 
+String formatDate(DateTime d) => 
+'${d.day}/${d.month}/${d.year}'; 

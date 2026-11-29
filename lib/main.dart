@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'screens/about_screen.dart';
 import 'screens/home_screen.dart';
 import 'theme/app_theme.dart';
 void main() {
@@ -10,7 +11,7 @@ class SpendWiseApp extends StatefulWidget {
  State <SpendWiseApp> createState() => _SpendWiseAppState();
 }
 class _SpendWiseAppState extends State<SpendWiseApp>{
-  ThemeMode _themeMode = ThemeMode.light;
+  ThemeMode _themeMode = ThemeMode.dark;
 
   void _toggleTheme(){
     setState(() {
@@ -29,7 +30,10 @@ class _SpendWiseAppState extends State<SpendWiseApp>{
       home:  HomeScreen(
         isDark: _themeMode == ThemeMode.dark,
         onToggleTheme: _toggleTheme
-      )
+      ),
+      routes: {
+        '/about': (context) => const AboutScreen(),
+      },
     );
   }
 }

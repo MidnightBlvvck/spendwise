@@ -4,8 +4,8 @@ import 'expense_tile.dart';
 
 class ExpenseList extends StatelessWidget {
   final List<Expense> expenses;
-  final ValueChanged <Expense> onDelete;
-  const ExpenseList({super.key, required this.expenses, required this.onDelete});
+  final ValueChanged <Expense> onTap;
+  const ExpenseList({super.key, required this.expenses, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +22,7 @@ class ExpenseList extends StatelessWidget {
         : ListView(
           children: [
         for (final e in expenses)
-         ExpenseTile(expense: e, onDelete: () => onDelete(e),)
+         ExpenseTile(expense: e, onTap: () => onTap(e),)
       ])
         )
 

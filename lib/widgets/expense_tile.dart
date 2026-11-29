@@ -3,9 +3,9 @@ import '../models/expense.dart';
 
 class ExpenseTile extends StatelessWidget {
   final Expense expense;
-  final VoidCallback onDelete;
+  final VoidCallback onTap;
  
-  const ExpenseTile({super.key, required this.expense, required this.onDelete});
+  const ExpenseTile({super.key, required this.expense, required this.onTap});
 
 
   @override
@@ -15,21 +15,15 @@ class ExpenseTile extends StatelessWidget {
             child: Icon(iconFor(expense.category)),
           ),
           title: Text(expense.title),
-          subtitle: Text(expense.category),
-          trailing: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
+          subtitle: Text('${expense.category} ${formatDate(expense.date)}'),
+          trailing: 
               Text(
                 formatIqd(expense.amount),
-                style: Theme.of(context).textTheme.titleMedium),
-                IconButton(
-                  icon : const Icon(Icons.delete_outline),
-
-               onPressed:onDelete,
-                )
-            ]
-          )   
-        );
+                style: Theme.of(context).textTheme.titleMedium,
+              ), onTap: onTap,
+    );
+          
+      
   }
 
 }
