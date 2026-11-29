@@ -15,7 +15,7 @@ class ExpenseTile extends StatelessWidget {
             child: Icon(iconFor(expense.category)),
           ),
           title: Text(expense.title),
-          subtitle: Text('${expense.category} ${formatDate(expense.date)}'),
+        subtitle: Text('${expense.category} · ${formatDate(expense.date)}'),
           trailing: 
               Text(
                 formatIqd(expense.amount),

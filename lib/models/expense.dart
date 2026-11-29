@@ -53,7 +53,7 @@ int totalOf(List<Expense> expenses){
 
 String formatIqd(int amount){
   final digits = amount.toString();
-  String result = ' ';
+  String result = '';
   for(int i = 0; i < digits.length; i++){
     final left = digits.length -i;
     if (i > 0 && left % 3 == 0){
