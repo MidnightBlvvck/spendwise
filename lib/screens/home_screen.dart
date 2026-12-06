@@ -1,9 +1,12 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:spendwise/models/expense.dart';
 import 'package:spendwise/widgets/category_chips.dart';
 import 'package:spendwise/widgets/expense_list.dart';
 import 'package:spendwise/widgets/summary_card.dart';
 import 'expense_details_screen.dart';
+import '../screens/categories_screen.dart';
 
 class HomeScreen extends StatefulWidget{
   final bool isDark;
@@ -36,10 +39,35 @@ void _addExpense(){
   });
 }
 
+
+
+Future<void> _openCategories() async{
+  final picked = await Navigator.push<String>(
+    context,
+    MaterialPageRoute(builder: (context) => 
+    CategoriesScreen(expenses: _expenses))
+  );
+  if(!mounted) return;
+  if(picked != null){
+    _selectCategory(picked);
+  }
+}
+
+
 void _deleteExpense(Expense expense){
+  final index = _expenses.indexOf(expense);
   setState(() {
     _expenses.remove(expense);
   });
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text("${expense.title} DELETED"),
+    action: SnackBarAction(label: 'UNDO', onPressed:() {
+      setState(() {
+        _expenses.insert(index.clamp(0, _expenses.length), expense);
+
+      });
+    }) )
+  );
 }
 void _selectCategory(String category){
   setState(() {
@@ -74,12 +102,15 @@ Future<void> _openDetails(Expense expense) async {
     final visibile = _filtered();
     final chips = CategoryChips(selected: _category, onSelected: _selectCategory);
     final card = SummaryCard(total: totalOf(visibile));
-    final list = ExpenseList(expenses: visibile, onTap: _openDetails,);
+    final list = ExpenseList(expenses: visibile, onTap: _openDetails, onDelete: _deleteExpense,);
 
   return Scaffold(
     appBar: AppBar(
       title: const Text('SpendWise'),
       actions: [
+
+      IconButton( icon: Icon(Icons.grid_view),
+      onPressed: _openCategories,),
         IconButton(
           icon: const Icon(Icons.info_outline),
           onPressed: () {
@@ -114,4 +145,9 @@ Future<void> _openDetails(Expense expense) async {
 
    
   
-}}
+}
+
+
+
+
+}
